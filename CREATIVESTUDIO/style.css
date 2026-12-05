@@ -1,0 +1,318 @@
+/* Limpiamos márgenes raros del navegador para empezar parejitas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Para que cuando piques un enlace de arriba baje suavecito y no de golpe */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fondo marino profundo para toda la pantalla */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0d4b63;
+  color: #0b2533;
+  min-height: 100vh;
+}
+
+code {
+  font-family: monospace;
+  background: rgba(11, 37, 51, 0.08);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Barra superior clarita tipo espuma de mar con borde bien marcado */
+.zine-topbar {
+  background-color: #e9fbfb;
+  border-bottom: 3px solid #0b2533;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* El sello amarillo dorado de tu estudio con su sombrita dura */
+.brand-stamp {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 1.5px;
+  color: #0b2533;
+  text-decoration: none;
+  background: #ffd13b;
+  border: 2px solid #0b2533;
+  padding: 4px 10px;
+  box-shadow: 3px 3px 0 #0b2533;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.topbar-nav a {
+  color: #0b2533;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* Al pasar el cursor se pinta coralito bien coqueto */
+.topbar-nav a:hover {
+  color: #ff5a5f;
+  text-decoration: underline;
+}
+
+/* Caja centrada para que el contenido respire bonito */
+.page-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+/* Tarjeta principal donde vive el canvas, con sombra turquesa bien fresca */
+.hero-editorial {
+  background-color: #effdfd;
+  border: 3px solid #0b2533;
+  box-shadow: 10px 10px 0 #1693a5;
+  padding: 28px;
+}
+
+/* Etiqueta turquesa de la unidad */
+.issue-tag {
+  display: inline-block;
+  background: #1693a5;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  padding: 4px 9px;
+  margin-bottom: 10px;
+}
+
+.hero-copy h1 {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+  letter-spacing: 1.5px;
+  line-height: 1.05;
+  color: #0b2533;
+}
+
+.hero-desc {
+  margin-top: 10px;
+  max-width: 760px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #184254;
+}
+
+.motion-panel {
+  margin-top: 22px;
+}
+
+/* Botonera con estética de recorte y sombra desplazada */
+.motion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.m-btn {
+  border: 2px solid #0b2533;
+  background: #ffffff;
+  color: #0b2533;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.7px;
+  padding: 9px 14px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #0b2533;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.m-btn:hover {
+  background: #ffd13b;
+}
+
+/* Efecto de que el botón se hunde de verdad cuando lo apachurras */
+.m-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0b2533;
+}
+
+/* Botón principal en tono coral vibrante */
+.m-btn-primary {
+  background: #ff5a5f;
+  color: #ffffff;
+}
+
+.m-btn-primary:hover {
+  background: #ff7378;
+}
+
+/* Botón secundario en azul laguna */
+.m-btn-dark {
+  background: #137a8a;
+  color: #ffffff;
+}
+
+.m-btn-dark:hover {
+  background: #1b95a8;
+}
+
+/* Marco que encierra el canvas */
+.canvas-shell {
+  border: 3px solid #0b2533;
+  background: #1089a3;
+  overflow: hidden;
+}
+
+#ocean-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Barra oscura de estado debajo del canvas */
+.telemetry-strip {
+  margin-top: 10px;
+  background: #0b2533;
+  color: #d8f8fa;
+  padding: 9px 14px;
+  font-family: monospace;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Rejilla de 3 columnas para las tarjetas explicativas */
+.editorial-notes {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.note-card {
+  background: #effdfd;
+  border: 3px solid #0b2533;
+  box-shadow: 6px 6px 0 #0b2533;
+  padding: 20px;
+}
+
+/* La tarjeta del centro en amarillo sol para romper la monotonía */
+.note-card-accent {
+  background: #ffd13b;
+}
+
+.note-num {
+  display: inline-block;
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: 1.4rem;
+  color: #ff5a5f;
+  margin-bottom: 6px;
+}
+
+.note-card h2 {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+  color: #0b2533;
+}
+
+.note-card p {
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: #163b4c;
+}
+
+/* Footer marino profundo con línea punteada aguamarina */
+.site-footer {
+  background-color: #092c3a;
+  color: #e9fbfb;
+  border-top: 3px dashed #5ce1e6;
+  padding: 26px 24px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+}
+
+.footer-brand span {
+  color: #9be4ec;
+  font-size: 0.8rem;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #13546b;
+  border: 1px solid rgba(155, 228, 236, 0.35);
+  padding: 7px 11px;
+  border-radius: 4px;
+}
+
+.footer-pill:hover {
+  background: #ffd13b;
+  color: #0b2533;
+}
+
+.footer-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.back-top-btn {
+  background: #ff5a5f;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 7px 12px;
+  border-radius: 3px;
+}
+
+/* Si la pantalla se achica, las 3 tarjetas se apilan una debajo de otra */
+@media (max-width: 840px) {
+  .editorial-notes {
+    grid-template-columns: 1fr;
+  }
+}

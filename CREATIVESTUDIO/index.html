@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- El título que sale arriba en la pestaña, hermana, bien producido -->
+  <title>ABISMO // NESSU Y KRYSA — Experiencia Acuática Interactiva</title>
+  <!-- Aquí jalamos la hoja de estilos para que no salga encuerada la página -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- Barra de arriba: el sello de la marca y los enlaces para moverse rápido -->
+  <header class="zine-topbar">
+    <a href="#top" class="brand-stamp">NESSU Y KRYSA· ABISMO MARINO</a>
+    <nav class="topbar-nav">
+      <a href="#experiencia">Canvas</a>
+      <a href="#bitacora-resumen">Notas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Aquí empieza todo el cuerpo principal de la experiencia -->
+  <main class="page-wrapper">
+    <section class="hero-editorial" id="experiencia">
+      <div class="hero-copy">
+        <!-- Etiqueta de la tarea y el título grandote con actitud -->
+        <span class="issue-tag">UNIDAD 3 · TAREA 11 · MUNDO ACUÁTICO</span>
+        <h1>ABISMO MARINO</h1>
+        <p class="hero-desc">
+          Una inmersión visual entre textura de película y corrientes submarinas.
+          Mueve el cursor para alterar la corriente o haz clic sobre el agua para liberar nuevas burbujas
+          y peces recortados.
+        </p>
+      </div>
+
+      <!-- El panel donde vive el show: botones, lienzo y marcadores en vivo -->
+      <div class="motion-panel">
+        <!-- Botonera para moverle a la corriente, soltar cardumen o reiniciar todo -->
+        <div class="motion-controls">
+          <button type="button" class="m-btn m-btn-primary" id="toggle-current-btn">CORRIENTE: NORMAL</button>
+          <button type="button" class="m-btn" id="spawn-burst-btn">+ SOLTAR CARDUMEN</button>
+          <button type="button" class="m-btn m-btn-dark" id="reset-ocean-btn">REINICIAR</button>
+        </div>
+
+        <!-- El cuadro principal donde JavaScript pinta el arrecife y los peces -->
+        <div class="canvas-shell">
+          <canvas id="ocean-canvas" width="960" height="520" aria-label="Animación interactiva de mundo acuático estilo fanzine"></canvas>
+        </div>
+
+        <!-- La tirita negra de abajo que te va chismeando cuántos elementos hay y dónde anda tu cursor -->
+        <div class="telemetry-strip">
+          <span id="hud-count">ELEMENTOS: 0</span>
+          <span id="hud-mode">MODO: BAJO EL MAR</span>
+          <span id="hud-pointer">CORRIENTE: EN ESPERA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tres tarjetitas explicando cómo jala la animación para tu defensa -->
+    <section class="editorial-notes" id="bitacora-resumen">
+      <article class="note-card">
+        <span class="note-num">01</span>
+        <h2>MOVIMIENTO Y LÍMITES</h2>
+        <p>
+          Cada burbuja, pez y flotante calcula su desplazamiento en <code>x</code> e <code>y</code> en cada
+          cuadro de <code>requestAnimationFrame()</code>, rebotando o reingresando cuando toca los bordes
+          del lienzo mediante condicionales.
+        </p>
+      </article>
+
+      <!-- Esta tarjetita va en amarillo soleado para que resalte en medio -->
+      <article class="note-card note-card-accent">
+        <span class="note-num">02</span>
+        <h2>TRANSFORMACIÓN DINÁMICA</h2>
+        <p>
+          La rotación angular y la transparencia cambian de forma continua con la velocidad y la cercanía
+          al puntero, manteniendo la paleta fresca bajo el mar y el toque editorial.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <span class="note-num">03</span>
+        <h2>INTERACCIÓN EN VIVO</h2>
+        <p>
+          El puntero o toque empuja los cuerpos flotantes como una corriente submarina y cada clic añade
+          nuevas piezas animadas al instante sin recargar la página.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Pie de página con tus datos, redes y botón para volver arriba -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>ANTHONY QUEZADA — NESSU STUDIO</strong>
+        <strong>CAROLINA LOJA - KRYSA</strong>
+        <span>Programación Aplicada a la Multimedia · UPS</span>
+      </div>
+
+      <!-- Tus enlaces directos de Instagram, teléfono y correo con sus iconitos -->
+      <div class="footer-contacts">
+        <a href="https://www.instagram.com/yawati.02/" target="_blank" rel="noopener noreferrer" class="footer-pill">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+          </svg>
+          <span>@yawati.02</span>
+        </a>
+
+        <a href="tel:0999277897" class="footer-pill">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z"/>
+          </svg>
+          <span>0999277897</span>
+        </a>
+
+        <a href="mailto:bustamantejxsue02@gmail.com" class="footer-pill">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+          </svg>
+          <span>bustamantejxsue02@gmail.com</span>
+        </a>
+      </div>
+
+      <!-- Botoncito coral para subir hasta arriba de un brinco -->
+      <a href="#top" class="back-top-btn">↑ Subir</a>
+    </div>
+  </footer>
+
+  <!-- Al final cargamos el cerebro en JavaScript ya cuando todo el HTML existe -->
+  <script src="script.js"></script>
+</body>
+</html>
